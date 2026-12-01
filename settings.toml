@@ -21,7 +21,8 @@ model_checkpoint_path = "distilgpt2"
 # in evaluate.py's BENCHMARKS dict and a [<name>] section below.
 benchmarks = [
     "creativity",
-    "mta"
+    "mta",
+    "mqm"
 ]
 
 # --- SLURM Configuration ---
@@ -124,3 +125,28 @@ max_items = 64
 #   creativity_pairwise_results.jsonl — per-pair metric rows
 #   creativity_summary.jsonl          — benchmark-level aggregate statistics
 output_dir = "./results/creativity"
+
+# --- MQM Benchmark Settings ---
+# MT Metric Reliability: measures how well automated MT metrics correlate with
+# human quality judgment for a given translation model. See docs/benchmarks/mqm.md.
+[mqm]
+# Metrics to compute on the model's translations. Options: "bleu", "chrf", "comet"
+# COMET requires unbabel-comet installed and model weights pre-cached on login node.
+metrics = [
+    "bleu",
+    "chrf",
+    "comet"
+]
+# Target languages to translate into. Each must have an entry in FLORES+ and NLLB-200.
+# Supported: de, zh, ru, he, es, cs, tr, uk, ha, km, ps, sw, ht, lo
+languages = [
+    "de", "zh", "es", "cs", "tr", "ha", "km"
+]
+# FLORES+ dataset split to use for source and reference sentences.
+flores_split = "devtest"
+# HuggingFace model ID for the COMET scorer (separate from the model under test).
+comet_model = "Unbabel/wmt22-comet-da"
+# Number of sentences per translation batch.
+translation_batch_size = 32
+# Directory to write results to. Output: mqm_results.json
+output_dir = "./results/mqm"
